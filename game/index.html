@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — an open world adventure</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #10131f; font-family: Georgia, 'Times New Roman', serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { position: fixed; color: #f5ecd7; background: rgba(16,19,31,.72); border: 1px solid rgba(245,220,160,.45);
+           border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(3px); pointer-events: none; }
+  #quest { top: 16px; left: 16px; max-width: 340px; }
+  #quest h2 { font-size: 15px; letter-spacing: .12em; color: #ffd98a; text-transform: uppercase; margin-bottom: 4px; }
+  #quest p { font-size: 16px; line-height: 1.35; }
+  #quest .sub { font-size: 13px; color: #cfc4a5; margin-top: 4px; }
+  #stats { left: 16px; bottom: 16px; font-size: 15px; line-height: 1.5; }
+  .bar { width: 190px; height: 10px; border: 1px solid rgba(245,220,160,.6); border-radius: 6px; overflow: hidden; background: rgba(0,0,0,.5); margin: 3px 0 6px; }
+  .bar i { display: block; height: 100%; }
+  #hp i { background: linear-gradient(90deg,#e0524d,#ff8a5c); }
+  #st i { background: linear-gradient(90deg,#57b46a,#a8e063); }
+  #hint { right: 16px; bottom: 16px; font-size: 13px; text-align: right; color: #e8dcbb; line-height: 1.55; }
+  #toast { top: 84px; left: 50%; transform: translateX(-50%); font-size: 19px; text-align: center; opacity: 0; }
+  #title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+           background: radial-gradient(ellipse at 50% 65%, rgba(16,19,31,0) 30%, rgba(10,12,22,.78) 100%); border: 0; border-radius: 0; }
+  #title h1 { font-size: 76px; letter-spacing: .06em; color: #ffe9b8; text-shadow: 0 4px 30px rgba(255,160,60,.55), 0 2px 0 #7a4a1e; }
+  #title .tag { font-size: 21px; color: #f0e2c0; margin: 10px 0 26px; font-style: italic; }
+  #title .keys { font-size: 16px; color: #e8dcbb; line-height: 1.8; background: rgba(16,19,31,.66); padding: 14px 26px; border-radius: 14px; border: 1px solid rgba(245,220,160,.4); }
+  #title .go { margin-top: 24px; font-size: 20px; color: #ffd98a; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="quest" class="panel"><h2 id="questTitle">Quest</h2><p id="questText"></p><p class="sub" id="questSub"></p></div>
+<div id="stats" class="panel">
+  <div>❤ Health</div><div class="bar" id="hp"><i></i></div>
+  <div>⚡ Stamina</div><div class="bar" id="st"><i></i></div>
+  <div id="purse">✦ Star shards 0 &nbsp;·&nbsp; 🪙 Coins 0</div>
+</div>
+<div id="hint" class="panel">WASD / arrows — walk &nbsp;·&nbsp; Shift — sprint<br>E — talk / ride &nbsp;·&nbsp; Space / click — sword<br>M — big map &nbsp;·&nbsp; follow the golden route</div>
+<div id="toast" class="panel"></div>
+<div id="title" class="panel">
+  <h1>EMBERFALL VALE</h1>
+  <div class="tag">The valley's lanterns have gone dark. Cross the vale, relight them all.</div>
+  <div class="keys">Walk the golden route from Emberwick village to the Sunspire lighthouse.<br>
+  Talk to villagers, gather star shards, ride Bramble the pony, beware thornslimes at dusk.<br>
+  <b>WASD</b> move · <b>Shift</b> sprint · <b>E</b> talk / ride · <b>Space</b> sword · <b>M</b> map</div>
+  <div class="go">Press Enter or click to begin</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
